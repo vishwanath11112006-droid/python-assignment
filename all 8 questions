@@ -1,0 +1,204 @@
+# 1st question
+'''Create a python program that asks the user how far they want to travel. If they want to travel less than three miles tell them to ride Bicycle.
+if they want to travel more than three miles,
+but less than three hundred miles, tell them to ride Motor-Cycle. if they want to travel three hundred miles or more tell them to drive Super-Car'''
+distance = float(input("How far do you want to travel (in miles)?
+if distance < 3:
+    print("You should ride a Bicycle.")
+elif distance < 300:
+    print("You should ride a Motor-Cycle.")
+else:
+    print("You should drive a Super-Car.")
+
+# 2nd question
+'''An App for Mobile hosting provider charges- $0.51 per hour how much does it cost to operator
+per day, per week, per month? how many days can i operate one server with $918?'''
+
+cost_per_hour = 0.51
+cost_per_day = cost_per_hour * 24
+cost_per_week = cost_per_day * 7
+cost_per_month = cost_per_day * 30
+balance = 918
+days_you_can_operate = balance / cost_per_day
+
+# 3rd question
+'''You’re building a small program for a school. The user must enter the student’s name and marks in three subjects.
+The program should calculate the total, average, and display a grade. If marks are not between 0 and 100, show an error message. 
+Concepts: Input/Output, data validation, arithmetic, if–elif–else.'''
+
+name = input("Enter student name: ")
+m1 = float(input("Enter marks in Subject 1: "))
+m2 = float(input("Enter marks in Subject 2: "))
+m3 = float(input("Enter marks in Subject 3: "))
+if (m1 < 0 or m1 > 100) or (m2 < 0 or m2 > 100) or (m3 < 0 or m3 > 100):
+    print("Error: Marks must be between 0 and 100.")
+else:
+    total = m1 + m2 + m3
+    average = total /3
+    if average >= 90:
+        grade = "A"
+    elif average >= 75:
+        grade = "B"
+    elif average >= 50:
+        grade = "C"
+    else:
+        grade = "D"
+        
+# 4th question
+'''traffic system records the average speed of vehicles every hour for 12 hours.
+Write a program that: Reads 12 speed values (floats). Calculates the average speed. Displays whether traffic flow was “Slow” (avg < 40), “Normal” (40–80), or “Fast” (avg > 80).
+Concepts: list input, loop, conditional check, average calculation.'''
+
+speeds = []  # list to store 12 speed values
+
+print("Enter speed values for 12 hours:")
+
+# Read 12 float values
+for i in range(12):
+    speed = float(input(f"Enter speed for hour {i+1}: "))
+    speeds.append(speed)
+
+avg_speed = sum(speeds) / 12
+print("\nAverage Speed =", avg_speed)
+if avg_speed < 40:
+    print("Traffic Flow: Slow")
+elif 40 <= avg_speed <= 80:
+    print("Traffic Flow: Normal")
+else:
+    print("traffic flow: fast")
+
+# 5th question
+'''Design a module math_utils.py with functions:
+factorial(n)
+is_prime(n)
+gcd(a,b)
+Include exception handling for invalid or negative inputs. Import and test these functions from another script.
+Concepts: Loops, recursion, functions, input validation.'''
+
+ # math_utils.py
+def factorial(n):
+    if n < 0:
+        raise ValueError("Factorial cannot be negative.")
+    result = 1
+    for i in range(1, n + 1):
+        result *= i
+    return result
+def is_prime(n):
+    if n < 0:
+        raise ValueError("Prime check cannot be done for negative numbers.")
+    if n <= 1:
+        return False
+
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+
+def gcd(a, b):
+    if a < 0 or b < 0:
+        raise ValueError("GCD inputs must be non-negative.")
+
+    while b != 0:
+        a, b = b, a % b
+    return a
+    
+# test_math_utils.py
+import math_utils
+
+print("Factorial of 5:", math_utils.factorial(5))
+print("Is 11 prime?:", math_utils.is_prime(11))
+print("GCD of 24 and 36:", math_utils.gcd(24, 36))
+
+# 6th question
+'''A company needs a program that reads employee names and their basic salary.
+The program should: Calculate total salary including HRA (20%) and DA (10%).
+Stop taking input when the user types "stop". Display each employee’s total salary at the end.
+Concepts: while loop, arithmetic operations, condition check, formatted output.'''
+
+employees = {}   # Dictionary to store employee name and total salary
+
+print("Enter employee name and basic salary. Type 'stop' to finish.\n")
+
+while True:
+    name = input("Enter employee name: ")
+
+    if name.lower() == "stop":
+        break
+
+    basic = float(input("Enter basic salary: "))
+    
+    hra = 0.20 * basic
+    da = 0.10 * basic
+    total_salary = basic + hra + da
+
+    employees[name] = total_salary
+
+print("\n--- Employee Salary Details ---")
+for name, total in employees.items():
+    print(f"{name} -> Total Salary: ₹{total:.2f}")
+
+    # 7th question
+    '''Given list of items purchased in a file display the following:
+    No of items purchased, No of free items, Amount to pay, Discount given, Final amount paid
+    Concepts: files, dictonary
+Sample output for purchase-1.txt file:
+No of items purchased: 5 
+No of free items: 2
+Amount to pay: 485
+Discount given: 80
+Final amount paid: 405
+(Test your program on below given purchase-1.txt and purchase-2.txt)'''
+
+# purchases file contains name like this
+item_name quantity price free_items discount
+Pen 2 20 1 5
+def analyze_purchase(filename):
+    data = {
+        "items_purchased": 0,
+        "free_items": 0,
+        "amount_to_pay": 0,
+        "discount_given": 0
+    }
+
+    with open(filename, "r") as file:
+        for line in file:
+            parts = line.strip().split()
+
+            item = parts[0]
+            qty = int(parts[1])
+            price = float(parts[2])
+            free = int(parts[3])
+            discount = float(parts[4])
+
+            data["items_purchased"] += qty
+            data["free_items"] += free
+            data["amount_to_pay"] += qty * price
+            data["discount_given"] += discount
+
+    final_amount = data["amount_to_pay"] - data["discount_given"]
+
+    print(f"\nFile: {filename}")
+    print("No of items purchased:", data["items_purchased"])
+    print("No of free items:", data["free_items"])
+    print("Amount to pay:", data["amount_to_pay"])
+    print("Discount given:", data["discount_given"])
+    print("Final amount paid:", final_amount)
+
+
+# Test both files
+analyze_purchase("purchase-1.txt")
+analyze_purchase("purchase-2.txt")
+
+# 8th question
+'''Output dictionary which contains only the odd numbers that are present in the input list as
+keys and their cubes as values using List Comprehension.'''
+
+numbers = [1, 2, 3, 4, 5, 6, 7]
+
+odd_cubes = {n: n**3 for n in numbers if n % 2 != 0}
+
+print(odd_cubes)
+
+
+# THANK YOU
